@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Engineering & Design</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bone: '#F9F8F3',
+                        charcoal: '#1A1A1A',
+                        mint: '#00E676',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Space Grotesk', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'global': '1rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --color-bone: #F9F8F3;
+            --color-charcoal: #1A1A1A;
+            --color-mint: #00E676;
+        }
+
+        html, body {
+            background-color: var(--color-bone);
+            color: var(--color-charcoal);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Paper Noise Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.02;
+            pointer-events: none;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Faded Rounded Grid Background for Light Background */
+        .grid-mask-bg {
+            position: relative;
+        }
+        .grid-mask-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-size: 50px 50px;
+            background-image: 
+                linear-gradient(to right, rgba(26, 26, 26, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(26, 26, 26, 0.03) 1px, transparent 1px);
+        }
+
+        /* Active navigation text decoration */
+        .nav-link-active {
+            color: var(--color-mint) !important;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden grid-mask-bg">
+
+    <!-- ================= FIXED LEFT PANEL: NAV & SUBTLE VERTICAL DIVIDER ================= -->
+    <aside class="hidden lg:flex fixed left-0 top-0 h-screen lg:w-44 xl:w-52 border-r border-charcoal/10 bg-bone/80 backdrop-blur-sm z-40 flex-col justify-between lg:px-6 xl:px-8 py-10 xl:py-12 select-none animate-fade-in">
+        <div>
+            <a href="index.html" class="font-mono text-3xl font-bold tracking-tight text-charcoal">
+                Rafi<span class="text-mint">.</span>
+            </a>
+        </div>
+
+        <nav class="flex flex-col gap-6 text-xs font-mono font-semibold tracking-wide text-charcoal">
+            <button onclick="filterCategory('all')" class="filter-btn nav-link-active hover:text-mint transition-colors text-left focus:outline-none">
+                All Projects
+            </button>
+            <button onclick="filterCategory('iot')" class="filter-btn hover:text-mint transition-colors text-left focus:outline-none">
+                Embedded System & IOT
+            </button>
+            <button onclick="filterCategory('pcb')" class="filter-btn hover:text-mint transition-colors text-left focus:outline-none">
+                Matlab Projects
+            </button>
+            <button onclick="filterCategory('university')" class="filter-btn hover:text-mint transition-colors text-left focus:outline-none">
+                Other Projects
+            </button>
+        </nav>
+
+        <!-- Tech Stack Display at Bottom Left as Requested -->
+        <div class="space-y-6">
+            <div class="border-t border-charcoal/10 pt-6">
+                <span class="font-mono text-[9px] text-stone-500 uppercase tracking-widest block mb-3">Tech Stack</span>
+                <div class="flex items-center gap-3">
+                    <img src="Images/Altium Designer.png" alt="Altium Designer" class="w-6 h-6 object-contain hover:scale-110 transition-transform duration-200" title="Altium Designer" onerror="this.src='https://cdn.worldvectorlogo.com/logos/altium.svg'">
+                    <img src="Images/Arduino.png" alt="Arduino" class="w-6 h-6 object-contain hover:scale-110 transition-transform duration-200" title="Arduino" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/3/38/Arduino_Logo_with_name.svg'">
+                    <img src="Images/Matlba.png" alt="MATLAB" class="w-6 h-6 object-contain hover:scale-110 transition-transform duration-200" title="MATLAB" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png'">
+                </div>
+            </div>
+            <div>
+                <a href="index.html" class="text-xs font-mono font-bold hover:text-mint transition-colors flex items-center gap-1.5 text-charcoal">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ================= FIXED RIGHT PANEL: LOGOS & SUBTLE VERTICAL DIVIDER ================= -->
+    <aside class="hidden lg:flex fixed right-0 top-0 h-screen lg:w-16 xl:w-24 border-l border-charcoal/10 bg-bone/80 backdrop-blur-sm z-40 flex-col justify-center items-center gap-8 xl:gap-10 select-none">
+        <!-- Altium Designer -->
+        <img src="Images/Altium Designer.png" alt="Altium Designer" class="w-10 h-10 object-contain hover:scale-110 transition-transform duration-300" title="Altium Designer" onerror="this.src='https://cdn.worldvectorlogo.com/logos/altium.svg'">
+        <!-- Arduino -->
+        <img src="Images/Arduino.png" alt="Arduino" class="w-10 h-10 object-contain hover:scale-110 transition-transform duration-300" title="Arduino Stack" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/3/38/Arduino_Logo_with_name.svg'">
+        <!-- MATLAB -->
+        <img src="Images/Matlba.png" alt="MATLAB" class="w-10 h-10 object-contain hover:scale-110 transition-transform duration-300" title="MATLAB Modeling" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png'">
+    </aside>
+
+
+    <!-- ================= RESPONSIVE MOBILE NAVIGATION HEADER ================= -->
+    <header class="lg:hidden fixed top-0 left-0 w-full z-50 bg-bone/90 backdrop-blur-md border-b border-charcoal/5 px-5 sm:px-8 py-4 flex justify-between items-center">
+        <a href="index.html" class="font-mono text-2xl font-bold text-charcoal">
+            Rafi<span class="text-mint">.</span>
+        </a>
+        <a href="index.html" class="font-mono text-xs font-bold text-charcoal hover:text-mint transition-colors flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i> Home
+        </a>
+    </header>
+
+    <!-- ================= RESPONSIVE MOBILE FILTERS FLOATER ================= -->
+    <div class="lg:hidden fixed bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1.5 sm:gap-3 bg-charcoal/95 border border-charcoal/10 px-3.5 py-2 sm:p-2.5 rounded-full shadow-2xl font-mono text-[11px] sm:text-xs max-w-[92vw] overflow-x-auto whitespace-nowrap">
+        <button onclick="filterCategory('all')" class="mobile-filter-btn text-mint font-bold px-2.5 sm:px-3 py-1">All</button>
+        <button onclick="filterCategory('iot')" class="mobile-filter-btn text-stone-400 px-2.5 sm:px-3 py-1">IoT</button>
+        <button onclick="filterCategory('pcb')" class="mobile-filter-btn text-stone-400 px-2.5 sm:px-3 py-1">Matlab</button>
+        <button onclick="filterCategory('university')" class="mobile-filter-btn text-stone-400 px-2.5 sm:px-3 py-1">University</button>
+    </div>
+
+
+    <!-- ================= MAIN SCROLLING CONTENT AREA ================= -->
+    <main class="lg:pl-48 lg:pr-20 xl:pl-56 xl:pr-28 px-5 sm:px-8 md:px-12 pt-24 sm:pt-28 lg:pt-14 xl:pt-16 pb-24 sm:pb-28 lg:pb-36 w-full space-y-20 sm:space-y-28 lg:space-y-32 xl:space-y-40 relative z-10">
+
+        <!-- Page Intro Hero Banner -->
+        <section class="py-8 sm:py-12 text-center relative overflow-hidden border-b border-charcoal/10">
+            <div class="relative z-10 max-w-2xl mx-auto space-y-4">
+                <span class="font-mono text-xs text-mint uppercase tracking-widest px-3 py-1 border border-charcoal/15 rounded-full bg-charcoal/5 inline-block">Archived Technical Works</span>
+                <h1 class="text-3xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-charcoal font-sans leading-tight">
+                    Project | <span class="text-mint">Showcase</span>
+                </h1>
+                <p class="font-mono text-stone-600 text-sm md:text-base leading-relaxed">
+                    Explore a documented engineering archive across automated IoT systems and advanced mathematical Undergraduate-level designs.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 1: EMBEDDED SYSTEM & IOT ================= -->
+        <section id="iot-section" class="portfolio-section space-y-10 sm:space-y-12">
+            <div class="border-b border-charcoal/15 pb-6 flex flex-col items-center text-center gap-3">
+                <div class="space-y-2">
+                    <span class="font-mono text-xs text-mint uppercase tracking-wider block font-bold">Category 01</span>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold font-sans text-charcoal">Embedded System & IOT</h1>
+                </div>
+                <p class="text-stone-600 font-mono text-sm max-w-md mx-auto">
+                    Smart telemetry nodes, localized control logic, and micro-controller automation systems.
+                </p>
+            </div>
+
+            <!-- Project Slot Card -->
+            <div class="bg-white border-2 border-charcoal/10 rounded-global p-5 sm:p-6 md:p-8 space-y-8 hover:border-mint/50 transition-all duration-300">
+                <div class="flex flex-col xl:flex-row gap-8">
+                    <!-- Column 1: Info & Photos -->
+                    <div class="xl:w-7/12 space-y-6 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <span class="font-mono text-[10px] text-mint uppercase tracking-wider block font-bold">Featured Hardware</span>
+                            <h2 class="text-xl sm:text-2xl min-[1400px]:text-3xl font-bold font-sans text-charcoal">Design and Development of a Self-Balancing Two-Wheel Robot</h2>
+                            <p class="text-stone-600 font-mono text-xs md:text-sm leading-relaxed">
+                                An ESP32-powered autonomous two-wheeled robot utilizing an MPU-6050 IMU, N20 encoders, and root-locus PID tuning for real-time closed-loop stabilization.
+                            </p>
+                            <!-- Tech Stack Tags -->
+                            <div class="flex flex-wrap gap-2">
+                                <span class="font-mono text-[10px] text-charcoal/70 bg-charcoal/5 px-2.5 py-1 rounded-md border border-charcoal/10">ESP32</span>
+                                <span class="font-mono text-[10px] text-charcoal/70 bg-charcoal/5 px-2.5 py-1 rounded-md border border-charcoal/10">MPU-6050</span>
+                                <span class="font-mono text-[10px] text-charcoal/70 bg-charcoal/5 px-2.5 py-1 rounded-md border border-charcoal/10">PID Controller</span>
+                                <span class="font-mono text-[10px] text-charcoal/70 bg-charcoal/5 px-2.5 py-1 rounded-md border border-charcoal/10">C++/ Arduino</span>
+                            </div>
+                        </div>
+
+                        <!-- 3 Photos -->
+                        <div class="space-y-3 pt-4">
+                            <span class="font-mono text-[10px] text-stone-500 uppercase tracking-widest block font-bold">System Gallery (Click to Inspect)</span>
+                            <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                                <div class="aspect-square rounded-lg overflow-hidden border border-charcoal/10 cursor-zoom-in group relative" onclick="openImageModal(this.querySelector('img').src, '')">
+                                    <img src="Images/Self_Balancing_Robot.jfif" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <div class="absolute inset-0 bg-charcoal/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                        <i class="fa-solid fa-magnifying-glass-plus text-white text-lg"></i>
+                                    </div>
+                                </div>
+                                <div class="aspect-square rounded-lg overflow-hidden border border-charcoal/10 cursor-zoom-in group relative" onclick="openImageModal(this.querySelector('img').src, '')">
+                                    <img src="Images/Self_Balancing_Robot_3.jfif" alt="Dashboard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <div class="absolute inset-0 bg-charcoal/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                        <i class="fa-solid fa-magnifying-glass-plus text-white text-lg"></i>
+                                    </div>
+                                </div>
+                                <div class="aspect-square rounded-lg overflow-hidden border border-charcoal/10 cursor-zoom-in group relative" onclick="openImageModal(this.querySelector('img').src, '')">
+                                    <img src="Images/Self_Balancing_Robot_2.jfif" alt="Assembled Hardware" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <div class="absolute inset-0 bg-charcoal/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                        <i class="fa-solid fa-magnifying-glass-plus text-white text-lg"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Video -->
+                    <div class="xl:w-5/12 flex flex-col justify-center">
+                        <div class="space-y-3">
+                            <span class="font-mono text-[10px] text-stone-500 uppercase tracking-widest block font-bold">Functional Demo Video</span>
+                            <div class="group relative cursor-pointer aspect-video xl:aspect-[4/3] rounded-lg overflow-hidden border border-charcoal/10 shadow-md bg-stone-100" onclick="openPlayer('tAJIRt6OH00', '')">
+                                <img src="Images/Self Balancing_Thumbnail.png" alt="IoT Project Demo Cover" class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-300">
+                                <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-3">
+                                    <span class="w-14 h-14 rounded-full bg-white/95 flex items-center justify-center text-charcoal shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                        <i class="fa-solid fa-play ml-0.5 text-lg"></i>
+                                    </span>
+                                    <span class="font-mono text-[10px] text-white bg-charcoal/80 px-3 py-1 rounded-full uppercase tracking-wider font-semibold">Play Demo video</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECTION 2: PCB DESIGNING ================= -->
+        <section id="pcb-section" class="portfolio-section space-y-10 sm:space-y-12">
+            <div class="border-b border-charcoal/15 pb-6 flex flex-col items-center text-center gap-3">
+                <div class="space-y-2">
+                    <span class="font-mono text-xs text-mint uppercase tracking-wider block font-bold">Category 02</span>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold font-sans text-charcoal">Matlab Projects</h1>
+                </div>
+                <p class="text-stone-600 font-mono text-sm max-w-md mx-auto">
+                    Interactive MATLAB filter design application built for custom frequency response modeling and signal processing.
+                </p>
+            </div>
+
+            <!-- Project Slot Card -->
+            <div class="bg-white border-2 border-charcoal/10 rounded-global p-5 sm:p-6 md:p-8 space-y-8 hover:border-mint/50 transition-all duration-300">
+                <div class="flex flex-col xl:flex-row gap-8">
+                    <!-- Column 1: Info & Photos -->
+                    <div class="xl:w-7/12 space-y-6 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <span class="font-mono text-[10px] text-mint uppercase tracking-wider block font-bold">Featured Layout</span>
+                            <h2 class="text-xl sm:text-2xl min-[1400px]:text-3xl font-bold font-sans text-charcoal">Matlab Filter Designer Application</h2>
+                            <p class="text-stone-600 font-mono text-xs md:text-sm leading-relaxed">
+                                An interactive MATLAB filter design application developed for custom frequency response modeling, coefficient generation, and real-time digital signal processing.
+                            </p>
+                            <!-- Tech Stack Tags -->
+                            <div class="flex flex-wrap gap-2">
+                                <span class="font-mono text-[10px] text-charcoal/70 bg-charcoal/5 px-2.5 py-1 rounded-md border border-charcoal/10">Matlab</span>
+                                <span class="font-mono text-[10px] text-charcoal/70 bg-charcoal/5 px-2.5 py-1 rounded-md border border-charcoal/10">App Designer</span>
+                                <span class="font-mono text-[10px] text-charcoal/70 bg-charcoal/5 px-2.5 py-1 rounded-md border border-charcoal/10">UI</span>
+                                <span class="font-mono text-[10px] text-charcoal/70 bg-charcoal/5 px-2.5 py-1 rounded-md border border-charcoal/10">Coding</span>
+                            </div>
+                        </div>
+
+                        <!-- 3 Photos -->
+                        <div class="space-y-3 pt-4">
+                            <span class="font-mono text-[10px] text-stone-500 uppercase tracking-widest block font-bold">CAD & Fabrication Gallery (Click to Inspect)</span>
+                            <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                                <div class="aspect-square rounded-lg overflow-hidden border border-charcoal/10 cursor-zoom-in group relative" onclick="openImageModal(this.querySelector('img').src, '')">
+                                    <img src="Images/Filter_Lab_1.png" alt="PCB Schematic" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <div class="absolute inset-0 bg-charcoal/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                        <i class="fa-solid fa-magnifying-glass-plus text-white text-lg"></i>
+                                    </div>
+                                </div>
+                                <div class="aspect-square rounded-lg overflow-hidden border border-charcoal/10 cursor-zoom-in group relative" onclick="openImageModal(this.querySelector('img').src, '')">
+                                    <img src="Images/Filter_Lab_2.png" alt="PCB 3D Design" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <div class="absolute inset-0 bg-charcoal/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                        <i class="fa-solid fa-magnifying-glass-plus text-white text-lg"></i>
+                                    </div>
+                                </div>
+                                <div class="aspect-square rounded-lg overflow-hidden border border-charcoal/10 cursor-zoom-in group relative" onclick="openImageModal(this.querySelector('img').src, '')">
+                                    <img src="Images/Filter_Lab_3.png" alt="Fabricated Board" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <div class="absolute inset-0 bg-charcoal/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                        <i class="fa-solid fa-magnifying-glass-plus text-white text-lg"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Video -->
+                    <div class="xl:w-5/12 flex flex-col justify-center">
+                        <div class="space-y-3">
+                            <span class="font-mono text-[10px] text-stone-500 uppercase tracking-widest block font-bold">No Video Available for this project</span>
+                            <div class="group relative cursor-pointer aspect-video xl:aspect-[4/3] rounded-lg overflow-hidden border border-charcoal/10 shadow-md bg-stone-100" onclick="openPlayer('', '')">
+                                <img src="Images/No_Video.png" alt="PCB Routing Demo Cover" class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-300">
+                                <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-3">
+                                    <span class="w-14 h-14 rounded-full bg-white/95 flex items-center justify-center text-charcoal shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                        <i class="fa-solid fa-play ml-0.5 text-lg"></i>
+                                    </span>
+                                    <span class="font-mono text-[10px] text-white bg-charcoal/80 px-3 py-1 rounded-full uppercase tracking-wider font-semibold">Play Timelapse Video</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECTION 3: UNDER DEVELOPMENT ================= -->
+        <section id="university-section" class="portfolio-section space-y-10 sm:space-y-12">
+            <div class="min-h-[280px] sm:min-h-[360px] md:min-h-[420px] flex flex-col items-center justify-center text-center bg-white border-2 border-charcoal/10 rounded-global px-5 sm:px-6 py-12 sm:py-16 hover:border-mint/50 transition-all duration-300">
+                <span class="font-mono text-xs text-mint uppercase tracking-[0.2em] font-bold">Category 03</span>
+                <div class="mt-6 mb-5 w-16 h-16 rounded-full bg-mint/10 flex items-center justify-center text-mint">
+                    <i class="fa-solid fa-hourglass-half text-2xl"></i>
+                </div>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold font-sans text-charcoal">Under Development</h1>
+                <p class="mt-4 max-w-md text-stone-600 font-mono text-sm leading-relaxed">
+                    This section is currently being updated. New projects and work samples will be added soon.
+                </p>
+                <span class="mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-stone-500 border border-charcoal/10 rounded-full px-4 py-2">
+                    <span class="w-2 h-2 rounded-full bg-mint animate-pulse"></span>
+                    Coming Soon
+                </span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-10 sm:py-12 px-5 sm:px-8 pb-24 lg:pb-12 bg-bone text-charcoal/60 border-t border-charcoal/10 font-mono text-center text-sm lg:pl-48 lg:pr-20 xl:pl-56 xl:pr-28 relative z-10">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <span class="text-charcoal font-bold text-lg">Rafi<span class="text-mint">.</span></span>
+                <span>© 2026. All rights reserved.</span>
+            </div>
+            <div class="flex gap-4">
+                <a href="index.html#about" class="hover:text-charcoal transition-colors">About</a>
+                <span class="text-mint font-bold">•</span>
+                <a href="index.html#portfolio" class="hover:text-charcoal transition-colors">Portfolio</a>
+                <span class="text-mint font-bold">•</span>
+                <a href="index.html#contact" class="hover:text-charcoal transition-colors">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX VIDEO PLAYER MODAL ENGINE -->
+    <div id="video-player-modal" class="fixed inset-0 z-50 bg-black/95 hidden items-center justify-center p-4 backdrop-blur-md transition-opacity duration-300 opacity-0">
+        <button onclick="closePlayer()" class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white hover:text-mint text-3xl sm:text-4xl transition-colors duration-200 focus:outline-none z-50">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="w-full max-w-4xl relative flex flex-col gap-3 sm:gap-4 px-2 sm:px-0">
+            <h3 id="modal-title" class="text-lg sm:text-xl font-bold tracking-tight text-white font-sans max-w-xl text-left pl-2 pr-10">Video Title</h3>
+            <div id="aspect-container" class="w-full relative bg-stone-950 border border-stone-800 rounded-global overflow-hidden aspect-video shadow-2xl">
+                <iframe id="modal-iframe" class="absolute top-0 left-0 w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHOTO PREVIEW LIGHTBOX MODAL -->
+    <div id="image-player-modal" class="fixed inset-0 z-50 bg-black/95 hidden items-center justify-center p-4 backdrop-blur-md transition-opacity duration-300 opacity-0" onclick="closeImageModal()">
+        <button class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white hover:text-mint text-3xl sm:text-4xl transition-colors duration-200 focus:outline-none">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="w-full max-w-4xl max-h-[85vh] relative flex flex-col items-center gap-4 px-2 sm:px-0" onclick="event.stopPropagation()">
+            <img id="modal-image-src" src="" alt="Project Photo Preview" class="max-w-full max-h-[70vh] sm:max-h-[75vh] object-contain rounded-global border border-charcoal/10 shadow-2xl">
+            <p id="modal-image-title" class="font-mono text-xs text-white/80 text-center uppercase tracking-wider"></p>
+        </div>
+    </div>
+
+    <!-- Active Navigation Control Scripts -->
+    <script>
+        function filterCategory(type) {
+            const iotSection = document.getElementById('iot-section');
+            const pcbSection = document.getElementById('pcb-section');
+            const universitySection = document.getElementById('university-section');
+            
+            // Sync Desktop Nav states (normal text styling shifts)
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('nav-link-active');
+            });
+
+            // Sync Mobile Nav states
+            document.querySelectorAll('.mobile-filter-btn').forEach(btn => {
+                btn.classList.remove('text-mint', 'font-bold');
+                btn.classList.add('text-stone-400');
+            });
+
+            if(type === 'all') {
+                iotSection.style.display = 'block';
+                pcbSection.style.display = 'block';
+                universitySection.style.display = 'block';
+                document.querySelectorAll('.filter-btn')[0]?.classList.add('nav-link-active');
+                document.querySelectorAll('.mobile-filter-btn')[0]?.classList.add('text-mint', 'font-bold');
+            } else if (type === 'iot') {
+                iotSection.style.display = 'block';
+                pcbSection.style.display = 'none';
+                universitySection.style.display = 'none';
+                document.querySelectorAll('.filter-btn')[1]?.classList.add('nav-link-active');
+                document.querySelectorAll('.mobile-filter-btn')[1]?.classList.add('text-mint', 'font-bold');
+            } else if (type === 'pcb') {
+                iotSection.style.display = 'none';
+                pcbSection.style.display = 'block';
+                universitySection.style.display = 'none';
+                document.querySelectorAll('.filter-btn')[2]?.classList.add('nav-link-active');
+                document.querySelectorAll('.mobile-filter-btn')[2]?.classList.add('text-mint', 'font-bold');
+            } else if (type === 'university') {
+                iotSection.style.display = 'none';
+                pcbSection.style.display = 'none';
+                universitySection.style.display = 'block';
+                document.querySelectorAll('.filter-btn')[3]?.classList.add('nav-link-active');
+                document.querySelectorAll('.mobile-filter-btn')[3]?.classList.add('text-mint', 'font-bold');
+            }
+        }
+
+        function openPlayer(videoId, title) {
+            const modal = document.getElementById('video-player-modal');
+            const iframe = document.getElementById('modal-iframe');
+            const modalTitle = document.getElementById('modal-title');
+            const aspectContainer = document.getElementById('aspect-container');
+
+            // Set standard landscape layout
+            aspectContainer.classList.add('aspect-video', 'max-w-4xl');
+            aspectContainer.classList.remove('aspect-[9/16]', 'max-w-[340px]', 'mx-auto');
+
+            modalTitle.textContent = title;
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.classList.add('opacity-100');
+            }, 10);
+        }
+
+        function closePlayer() {
+            const modal = document.getElementById('video-player-modal');
+            const iframe = document.getElementById('modal-iframe');
+
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0');
+            document.body.style.overflow = '';
+            
+            setTimeout(() => {
+                modal.style.display = 'none';
+                iframe.src = '';
+            }, 300);
+        }
+
+        function openImageModal(imgSrc, title) {
+            const modal = document.getElementById('image-player-modal');
+            const img = document.getElementById('modal-image-src');
+            const imgTitle = document.getElementById('modal-image-title');
+
+            img.src = imgSrc;
+            imgTitle.textContent = title;
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.classList.add('opacity-100');
+            }, 10);
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('image-player-modal');
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePlayer();
+                closeImageModal();
+            }
+        });
+
+        document.getElementById('video-player-modal').addEventListener('click', function(e) {
+            if(e.target === this) {
+                closePlayer();
+            }
+        });
+    </script>
+</body>
+</html>
