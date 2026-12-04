@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bone: '#F9F8F3',
+                        charcoal: '#1A1A1A',
+                        mint: '#00E676',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Space Grotesk', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'global': '1rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --color-bone: #F9F8F3;
+            --color-charcoal: #1A1A1A;
+            --color-mint: #00E676;
+        }
+
+        body {
+            background-color: var(--color-bone);
+            color: var(--color-charcoal);
+            position: relative;
+        }
+
+        /* Subtle Paper Noise Overlay to match portfolio texture */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.02;
+            pointer-events: none;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Fixed Grid Background behind content */
+        .grid-mask-bg {
+            position: relative;
+        }
+        .grid-mask-bg::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-size: 50px 50px;
+            background-image: 
+                linear-gradient(to right, rgba(26, 26, 26, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(26, 26, 26, 0.04) 1px, transparent 1px);
+            mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased grid-mask-bg">
+
+    <!-- Minimal Navigation & Download Bar (Sticky top bar) -->
+    <header class="fixed top-0 left-0 w-full bg-bone/95 backdrop-blur-md border-b border-charcoal/10 px-4 py-3.5 sm:px-6 sm:py-4 md:px-12 z-40 flex justify-between items-center gap-3 select-none">
+        <!-- Back Link -->
+        <a href="index.html" class="font-mono text-xs sm:text-sm font-bold text-charcoal hover:text-mint transition-colors flex items-center gap-2 whitespace-nowrap">
+            <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </a>
+
+        <!-- Download Action Button (downloads original CV.pdf file) -->
+        <a href="Images/CV_Website.pdf" download class="px-4 py-2 sm:px-5 sm:py-2.5 bg-charcoal text-bone hover:bg-mint hover:text-charcoal transition-all duration-300 rounded-global font-mono text-xs md:text-sm font-bold tracking-wider flex items-center gap-2 shadow-sm whitespace-nowrap">
+            <i class="fa-solid fa-file-arrow-down"></i> Download CV
+        </a>
+    </header>
+
+    <!-- Document Viewer Area (Uncapped height, page scrolls natively) -->
+    <main class="w-full max-w-4xl mx-auto px-3 sm:px-4 pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-24 relative z-10 flex flex-col items-center space-y-6 sm:space-y-8">
+        
+        <!-- Page 1 Image Container (Displays complete image flow natively) -->
+        <div class="w-full max-w-3xl shadow-xl rounded-global border border-charcoal/10 overflow-hidden bg-white transition-all duration-300 hover:scale-[1.01]">
+            <img src="Images/CV_Website.jpg" alt="Curriculum Vitae Document" class="w-full h-auto block" onerror="this.style.display='none'; document.getElementById('error-box').style.display='flex';">
+        </div>
+
+        <!-- Page 2 Image (Uncomment and duplicate structure if your CV expands to two pages) -->
+        <!--
+        <div class="w-full max-w-3xl shadow-xl rounded-global border border-charcoal/10 overflow-hidden bg-white transition-all duration-300 hover:scale-[1.01]">
+            <img src="CV_page2.png" alt="Curriculum Vitae Page 2" class="w-full h-auto block">
+        </div>
+        -->
+
+        <!-- Fallback warning displayed only if the CV image is missing -->
+        <div id="error-box" class="hidden flex-col items-center justify-center py-20 text-center relative z-10">
+            <i class="fa-regular fa-image text-6xl text-charcoal/30 mb-4"></i>
+            <h2 class="text-xl font-bold font-sans text-charcoal mb-2">Setup Required</h2>
+            <p class="font-mono text-xs md:text-sm text-stone-500 max-w-md leading-relaxed">
+                Please export your <span class="font-bold">CV.pdf</span> as an image and save it as <span class="text-mint font-bold font-mono">CV.png</span> in the same folder to preview it instantly here.
+            </p>
+        </div>
+
+    </main>
+
+</body>
+</html>
